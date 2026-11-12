@@ -13,6 +13,13 @@
 % What a reader sees when the font lacks the character
 \newcommand{\tofu}{\fbox{\rule{0pt}{0.8em}\hspace{0.6em}}}
 
+% CJK Extension B (chữ Nôm): Noto Sans CJK stops short, Hanazono Mincho B
+% covers it (Debian fonts-hanazono, or HanaMinB.ttf in ~/.local/share/fonts)
+\IfFontExistsTF{HanaMinB}{%
+  \newCJKfontfamily\nomfont{HanaMinB}[ItalicFont = HanaMinB]
+  \newcommand{\nom}[1]{\mtplain{{\nomfont #1}}}}{%
+  \newcommand{\nom}[1]{\tofu}}
+
 \title{Writing Systems in East and Southeast Asia}
 \author[Francis Bond]{Francis Bond \\ based on Goddard Chapter 6}
 
@@ -404,12 +411,12 @@
     \zht{巴} & \vie{ba}   & sound \\
     \zht{三} & ``three''  & meaning \\
     \midrule
-    = \tofu & \vie{ba} & ``three'' \\
+    = \nom{𠀧} & \vie{ba} & ``three'' \\
   \end{tabular}
   \vfill
   \normalsize
-  The finished character is in CJK Extension B, which these fonts lack,
-  so you get a \txx{tofu} box
+  The finished character is in CJK Extension B (U+20027); most fonts lack
+  it, so readers often see a \txx{tofu} box: \tofu
 \end{frame}
 
 \begin{frame}{Chinese Characters for Other Sinitic Languages}
@@ -550,6 +557,57 @@
   sound it writes
 \end{frame}
 
+\begin{frame}{Two Ways to Order the Kana}
+  \begin{tabular}{lll}
+    \toprule
+    & \txx{gojūon} \jps{五十音} ``fifty sounds'' & \txx{iroha} \jps{いろは} \\
+    \midrule
+    order  & \jps{あいうえお}, \jps{かきくけこ}, \ldots & \jps{いろはにほへと}, \ldots \\
+    basis  & vowel $\times$ consonant grid     & poem using each kana once \\
+    model  & Sanskrit sound tables             & native verse, 7--5 metre \\
+    dating & 11th century                      & before 1079 \\
+    use    & dictionaries, sorting             & lists, labels, music \\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \normalsize
+  \begin{itemize}
+  \item The grid is phonological: rows share a consonant, columns a vowel
+  \item Iroha was the everyday order until Meiji; today it labels
+    sub-clauses in laws (\jps{イ}, \jps{ロ}, \jps{ハ}), theatre seats, and
+    notes in music: \jps{ハ長調} \jpn{ha-chōchō} ``C major''
+  \item \jps{イロハ} \jpn{iroha} still means ``the ABC'' of a subject
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Iroha: Every Kana Exactly Once}
+  \begin{tabular}{ll}
+    \toprule
+    \jps{いろはにほへと ちりぬるを} & \jpn{iro ha nihohe to chirinuru wo} \\
+    \jps{わかよたれそ つねならむ}  & \jpn{waka yo tare so tsune naramu} \\
+    \jps{うゐのおくやま けふこえて} & \jpn{uwi no okuyama kefu koete} \\
+    \jps{あさきゆめみし ゑひもせす} & \jpn{asaki yume mishi wehi mo sesu} \\
+    \bottomrule
+  \end{tabular}
+  \vfill
+  \begin{quote}
+    Colours are fragrant, but they scatter. \\
+    Who in our world lasts forever? \\
+    Today I cross the deep mountains of being, \\
+    no more shallow dreams, no more drunkenness.
+  \end{quote}
+  \vfill
+  \normalsize
+  \begin{itemize}
+  \item 47 kana, none repeated, voicing marks ignored; \jps{ん} did not yet
+    exist as a separate letter
+  \item Keeps the obsolete \jps{ゐ} \jpn{wi} and \jps{ゑ} \jpn{we}, and old
+    spellings: \jps{けふ} \jpn{kefu} is modern \jps{きょう} \jpn{kyō} ``today''
+  \item A Buddhist reading of the Nirvana Sutra, which is why it is
+    attributed (wrongly) to Kūkai
+  \end{itemize}
+\end{frame}
+
 \begin{frame}{Kanji Tell Homophones Apart}
   \Large
   \begin{tabular}{ll}
@@ -580,7 +638,7 @@
     \txx{go-on}  & Wu, 5th--6th c.     & \jpn{myō}  & \jps{明日} \jpn{myōnichi} tomorrow \\
     \txx{kan-on} & Tang, 7th--9th c.   & \jpn{mei}  & \jps{説明} \jpn{setsumei} explanation \\
     \txx{tō-on}  & Song and Ming       & \jpn{min}  & \jps{明朝} \jpn{minchō} Ming dynasty \\
-    \txx{nanori} & names               & \jpn{Akira} & \\
+    \txx{nanori} & names               & \jpn{Akira} &  \jps{明} \\
     \bottomrule
   \end{tabular}
   \vfill
@@ -677,7 +735,8 @@
   \large
   \begin{itemize}
   \item Rare characters need a font that has them: obsolete \kos{ㅸ}
-    for Cia-Cia, and chữ Nôm (Extension B), which our fonts lack: \tofu
+    for Cia-Cia, and chữ Nôm \nom{𠀧} (Extension B), which most CJK
+    fonts lack: \tofu
   \end{itemize}
 \end{frame}
 
@@ -742,6 +801,8 @@ Mehmet Izzet al-Karkuki (1841--1904)
 
 \begin{frame}{Acknowledgements and References}
   \large
+  The content follows \citet[Chapter 6]{goddard:2005}
+  \vfill
   Images from Omniglot (\url{https://omniglot.com/}) unless otherwise stated
   \vfill
   \small

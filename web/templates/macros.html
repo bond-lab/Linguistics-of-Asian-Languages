@@ -2,4 +2,13 @@
   <a href="https://doi.org/{{ doi_string }}">DOI&nbsp;{{ doi_string }}</a>
 {% endmacro %}
 
-  
+{# A small inline audio player for a clip in static/audio/<dir>/<name>.ogg #}
+{% macro clip(dir, name) -%}
+<audio controls preload="none" class="clip"
+       src="{{ url_for('static', filename='audio/' ~ dir ~ '/' ~ name ~ '.ogg') }}"></audio>
+{%- endmacro %}
+
+{# A YouTube link with its length #}
+{% macro yt(id, title, who, length) -%}
+<a href="https://www.youtube.com/watch?v={{ id }}">{{ title }}</a>{% if who %}, {{ who }}{% endif %}{% if length %} ({{ length }}){% endif %}
+{%- endmacro %}

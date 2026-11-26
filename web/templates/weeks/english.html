@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% from 'macros.html' import yt, doi %}
 
 {% block content %}
 <h2>Asian Englishes</h2>
@@ -17,12 +18,37 @@
     <li> Local Idioms and Expressions
     <li> Issues of prestige and norms
   </ul>
-<h4>Videos</h4>
-  
+<h4>Watch along</h4>
+
+<p>Short clips in the order of the lecture.  For the quiz videos, pause
+  before the answer and guess.
+
 <ul>
-  <li><a href="https://youtu.be/5wIrrfYPP7U">Singaporean Language</a> Fakkah Fuzz
-  <li><a href="https://youtu.be/VHiSLCUPsEw">Hong Kong English</a> from Insurance Add
-   <li><a href="https://youtu.be/yDb_WsAt_Z0">Australian Abbreviations</a> Hi Josh
+  <li><strong>World Englishes:</strong>
+    {{ yt('2_q9b9YqGRY', 'World Englishes', 'David Crystal for the British Council', '10:16') }};
+    {{ yt('0XT04EO5RSU', 'Which English?', 'David Crystal', '2:59') }}.
+  <li><strong>Australian English:</strong>
+    {{ yt('yDb_WsAt_Z0', 'Australian Abbreviations', 'Hi Josh', '') }};
+    {{ yt('Dti6XC15AWA', 'Cate Blanchett teaches you Australian slang', 'Vanity Fair', '5:46') }}.
+  <li><strong>Indian English:</strong>
+    {{ yt('xDTyA6y_8LU', 'Uniquely Indian English: Do the Needful, Prepone and More', '', '6:35') }};
+    {{ yt('dJgoTcyrFZ4', 'What Indians think of their English accent', 'Asian Boss', '8:51') }}, on prestige.
+  <li><strong>Singapore English:</strong>
+    {{ yt('5wIrrfYPP7U', 'Singaporean Language', 'Fakkah Fuzz', '') }};
+    {{ yt('1NncLpn-fuU', 'How to speak good Singlish: ah, meh, leh, sian, lor, lah', 'Mothership', '2:30') }}, the particles;
+    {{ yt('7ccjPJUROzA', 'Singapore Be Steady!', 'Phua Chu Kang for gov.sg, 2020', '2:00') }}, Singlish in a public campaign.
+  <li><strong>Hong Kong English:</strong>
+    {{ yt('VHiSLCUPsEw', 'Hong Kong English', 'insurance advertisement', '') }};
+    {{ yt('tcb6nSK0wiY', 'What is Kongish?', 'student explainer', '3:00') }}.
+  <li><strong>Philippine English:</strong>
+    {{ yt('UqlFT8zT8V8', 'Pinoy English', 'Mikey Bustos', '3:47') }}, comic, with <i>comfort room</i>;
+    {{ yt('DbB_t04379M', 'What is Taglish?', '', '6:21') }}.
+  <li><strong>Japanese and Korean English:</strong>
+    {{ yt('QAvBhXzytnU', 'Can you guess these Konglish words?', 'BuzzFeed', '3:02') }}, a quiz;
+    {{ yt('tDO4IU06pgg', 'Japanese and Korean speakers compare wasei eigo and Konglish', 'World of Dave', '4:59') }};
+    {{ yt('9f3gH0-kVNI', 'Wasei eigo', 'Langfocus', '10:06') }}, the systematic account.
+  <li><strong>English as a lingua franca:</strong>
+    {{ yt('ZvWCqvxK9Hg', 'English as a lingua franca', 'Jennifer Jenkins', '6:16') }}.
 </ul>
 
 <h4>Dictionaries</h4>
@@ -35,8 +61,7 @@
   <h3>Readings and Resources</h3>
 
 
-<p> Bolton, Kingsley. (2012). World Englishes and Asian Englishes: A survey of the field. In <i> English as an International Language in Asia: Implications for Language Education</i> <a href='http://dx.doi.org/10.1007/978-94-007-4578-0_2'>0.1007/978-94-007-4578-0_2</a>.
-<p>Kingsley Bolton, Werner Botha, Andy Kirkpatrick, eds (2020) <a href='http://dx.doi.org/10.1002/9781118791882'>10.1002/9781118791882</a>
-  John Wiley & Sons, Inc.
-  
+<p> Kingsley Bolton (2012). World Englishes and Asian Englishes: A survey of the field. In <i>English as an International Language in Asia: Implications for Language Education</i>, {{ doi('10.1007/978-94-007-4578-0_2') }}.
+<p> Kingsley Bolton, Werner Botha and Andy Kirkpatrick, eds (2020). <i>The Handbook of Asian Englishes</i>. Wiley. {{ doi('10.1002/9781118791882') }}
+
   {% endblock %}

@@ -36,3 +36,24 @@ footer {
     margin-top: 20px;
     color: #555;
 }
+
+/* inline audio clips on the week pages */
+audio.clip {
+    height: 28px;
+    width: 11em;
+    vertical-align: middle;
+}
+
+table.clips td {
+    padding: 0.15em 0.8em 0.15em 0;
+    vertical-align: middle;
+}
+
+details.answer {
+    margin: 0.3em 0 0.8em 0;
+}
+
+details.answer summary {
+    cursor: pointer;
+    color: #008080;
+}

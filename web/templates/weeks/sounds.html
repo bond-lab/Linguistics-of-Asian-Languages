@@ -1,16 +1,196 @@
 {% extends 'base.html' %}
+{% from 'macros.html' import clip, yt %}
 
 {% block content %}
 <h2>Sound structure of Asian languages</h2>
 
-<p>The reading is Goddard, Chapter 6 <i>The Soundscape of East and Southeast Asia</i>. 
+<p><strong>Slides</strong>: <a href="{{ url_for('static', filename='pdf/sounds.pdf')}}">Soundscapes of East and Southeast Asia</a>
+
+<p>The reading is Goddard, Chapter 6 <i>The Soundscape of East and Southeast Asia</i>.
+
+<h3>Listen along</h3>
+
+<p>The clips follow the order of the lecture.  Where there is a question,
+  listen first and guess before you open the answer.  Most clips are a
+  single word, under a second long; the speakers are credited
+  <a href="#credits">at the bottom of the page</a>.
+
+<h4>Guess the language</h4>
+
+<p>Five clips, five languages from the lecture.  Which is which?
+  (Burmese, Hmong, Korean, Thai, Vietnamese)
+
+<table class="clips">
+  <tr><td>1</td><td>{{ clip('sounds', 'th-na-tones') }}</td></tr>
+  <tr><td>2</td><td>{{ clip('sounds', 'hmn-kuv-yuav-moog') }}</td></tr>
+  <tr><td>3</td><td>{{ clip('sounds', 'ko-bul') }}</td></tr>
+  <tr><td>4</td><td>{{ clip('sounds', 'my-hnit') }}</td></tr>
+  <tr><td>5</td><td>{{ clip('sounds', 'vi-ma-nga') }}</td></tr>
+</table>
+<details class="answer"><summary>Answer</summary>
+  1 Thai (the five tones on <i>naa</i>);
+  2 Green Hmong <i>Kuv yuav moog</i> &ldquo;I will go&rdquo;;
+  3 Korean <i>bul</i> &ldquo;fire&rdquo;;
+  4 Burmese <i>hnit</i> &ldquo;two&rdquo;;
+  5 Vietnamese <i>mã</i> &ldquo;horse&rdquo;.
+</details>
+
+<p>Longer samples of two languages you will hear less often:
+  {{ yt('jZgofxN6rmk', 'Khmer', 'Wikitongues', '1:30') }} and
+  {{ yt('03KULxOT31E', 'Burmese', 'Wikitongues', '1:30') }}.
+
+<h4>Mainland Southeast Asia: Burmese and Hmong</h4>
+
+<p>Burmese has <i>voiceless</i> nasals.  Can you hear the difference
+  between <i>hma</i> and <i>ma</i>?  The creaky tone is a difference of
+  voice quality, not just pitch.
+
+<table class="clips">
+  <tr><td>မှ <i>hma</i></td><td>voiceless m̥</td><td>{{ clip('sounds', 'my-hma') }}</td></tr>
+  <tr><td>မ <i>ma</i></td><td>plain m</td><td>{{ clip('sounds', 'my-ma') }}</td></tr>
+  <tr><td>နှစ် <i>hnit</i></td><td>voiceless n̥, &ldquo;two&rdquo;</td><td>{{ clip('sounds', 'my-hnit') }}</td></tr>
+  <tr><td>လှ <i>hla</i></td><td>voiceless l̥, &ldquo;beautiful&rdquo;</td><td>{{ clip('sounds', 'my-hla') }}</td></tr>
+  <tr><td>က <i>ka̰</i></td><td>creaky tone</td><td>{{ clip('sounds', 'my-ka-creaky') }}</td></tr>
+  <tr><td>ကာ <i>kà</i></td><td>low tone</td><td>{{ clip('sounds', 'my-ka-low') }}</td></tr>
+</table>
+
+<p>Hmong has one of the largest tone inventories: the same syllable
+  <i>po</i> with seven tones, one speaker.  In the Hmong alphabet the
+  final letter writes the tone.
+
+<table class="clips">
+  <tr><td><i>pob</i></td><td>high level</td><td>{{ clip('sounds', 'hmn-pob') }}</td></tr>
+  <tr><td><i>poj</i></td><td>high falling</td><td>{{ clip('sounds', 'hmn-poj') }}</td></tr>
+  <tr><td><i>pov</i></td><td>mid rising</td><td>{{ clip('sounds', 'hmn-pov') }}</td></tr>
+  <tr><td><i>po</i></td><td>mid level</td><td>{{ clip('sounds', 'hmn-po') }}</td></tr>
+  <tr><td><i>pos</i></td><td>low level</td><td>{{ clip('sounds', 'hmn-pos') }}</td></tr>
+  <tr><td><i>pog</i></td><td>low falling, breathy</td><td>{{ clip('sounds', 'hmn-pog') }}</td></tr>
+  <tr><td><i>pom</i></td><td>low, creaky</td><td>{{ clip('sounds', 'hmn-pom') }}</td></tr>
+</table>
+
+<h4>Vietnamese: six tones</h4>
+
+<p>Four of the six tones from the lecture table on <i>ma</i>.  The first
+  three are one Ho Chi Minh City speaker; southern speakers merge
+  <i>ngã</i> with <i>hỏi</i>, so the fourth is a Hanoi speaker.
+
+<table class="clips">
+  <tr><td><i>mà</i></td><td><i>huyền</i>, low falling</td><td>but</td><td>{{ clip('sounds', 'vi-ma-huyen') }}</td></tr>
+  <tr><td><i>má</i></td><td><i>sắc</i>, rising</td><td>cheek, mother</td><td>{{ clip('sounds', 'vi-ma-sac') }}</td></tr>
+  <tr><td><i>mạ</i></td><td><i>nặng</i>, low glottal</td><td>rice seedling</td><td>{{ clip('sounds', 'vi-ma-nang') }}</td></tr>
+  <tr><td><i>mã</i></td><td><i>ngã</i>, broken, creaky</td><td>horse</td><td>{{ clip('sounds', 'vi-ma-nga') }}</td></tr>
+</table>
+
+<p>All six tones from one northern speaker:
+  {{ yt('tVt8Tbu2hi0', 'Vietnamese tones', '', '5:02') }}.
+
+<h4>Writing tones: Chao numbers</h4>
+
+<p>Mandarin <i>ma</i> in four tones and the neutral tone.  Listen and
+  write the Chao numbers (55, 35, 214, 51) before you look at the table.
+  Two speakers: the first tone is <i>māma</i> &ldquo;mother&rdquo;, as
+  no single <i>mā</i> was recorded.
+
+<table class="clips">
+  <tr><td>妈妈 <i>māma</i></td><td>mother</td><td>{{ clip('sounds', 'zh-mama') }}</td></tr>
+  <tr><td>麻 <i>má</i></td><td>hemp</td><td>{{ clip('sounds', 'zh-ma2') }}</td></tr>
+  <tr><td>马 <i>mǎ</i></td><td>horse</td><td>{{ clip('sounds', 'zh-ma3') }}</td></tr>
+  <tr><td>骂 <i>mà</i></td><td>scold</td><td>{{ clip('sounds', 'zh-ma4') }}</td></tr>
+  <tr><td>嘛 <i>ma</i></td><td>particle (neutral tone)</td><td>{{ clip('sounds', 'zh-ma0') }}</td></tr>
+</table>
+
+<p>All four on <i>ma</i> from one speaker:
+  {{ yt('bBIyRxN_iic', 'Mandarin tones', '', '0:10') }}.
+
+<h4>Thai: five tones</h4>
+
+<p>The five tones on <i>naa</i> in one clip, then same-speaker minimal
+  pairs.  Does the pot or the doctor rise?
+
+<table class="clips">
+  <tr><td>นา&nbsp;&hellip;</td><td>five tones on <i>naa</i></td><td>{{ clip('sounds', 'th-na-tones') }}</td></tr>
+  <tr><td>กอ <i>kɔɔ</i></td><td>mid</td><td>{{ clip('sounds', 'th-kaw1') }}</td></tr>
+  <tr><td>ก่อ <i>kɔ̀ɔ</i></td><td>low</td><td>{{ clip('sounds', 'th-kaw2') }}</td></tr>
+  <tr><td>ก็ <i>kɔ̂</i></td><td>falling</td><td>{{ clip('sounds', 'th-kaw3') }}</td></tr>
+  <tr><td>หม้อ / หมอ</td><td>pot, doctor</td><td>{{ clip('sounds', 'th-maw3') }} {{ clip('sounds', 'th-maw5') }}</td></tr>
+</table>
+<details class="answer"><summary>Answer</summary>
+  หม้อ <i>mɔ̂ɔ</i> &ldquo;pot&rdquo; falls; หมอ <i>mɔ̌ɔ</i> &ldquo;doctor&rdquo; rises.
+</details>
+
+<p>Try the tongue-twister ไม้ใหม่ไม่ไหม้ใช่ไหม <i>mái mài mâi mâi châi
+  mǎi</i> &ldquo;New wood doesn't burn, does it?&rdquo;  A near-minimal
+  set on <i>khaao</i>: {{ yt('bn-wAI30x8w', 'Thai tones', 'BananaThai', '9:40') }}.
+
+<h4>Where tone comes from</h4>
+
+<ul>
+  <li>{{ yt('foImPuD_bKc', 'Sing like you mean it!', 'NativLang', '3:01') }}, a short introduction to tone.
+  <li>{{ yt('YiYFnFPWTjo', 'Why do so many Asian languages have tones?', 'Julesy', '19:11') }}, on tonogenesis.
+</ul>
+
+<h4>Cantonese: six tones</h4>
+
+<p>Three of the six on <i>si</i>, three different speakers:
+
+<table class="clips">
+  <tr><td>詩 <i>si1</i></td><td>high level</td><td>poem</td><td>{{ clip('sounds', 'yue-si1') }}</td></tr>
+  <tr><td>時 <i>si4</i></td><td>low falling</td><td>time</td><td>{{ clip('sounds', 'yue-si4') }}</td></tr>
+  <tr><td>事 <i>si6</i></td><td>low level</td><td>matter</td><td>{{ clip('sounds', 'yue-si6') }}</td></tr>
+</table>
+
+<p>All six from one speaker: {{ yt('b38H_ySiTd4', 'Cantonese tones', '', '1:26') }}.
+
+<h4>Korean: three-way stops</h4>
+
+<p>Fire, grass, horn: lax <i>pul</i>, aspirated <i>pʰul</i>, tense
+  <i>p͈ul</i>.  Which clip is which?  Czech has only voiced <i>b</i>
+  against voiceless <i>p</i>, so expect two of them to sound the same at first.
+
+<table class="clips">
+  <tr><td>A</td><td>{{ clip('sounds', 'ko-ppul') }}</td></tr>
+  <tr><td>B</td><td>{{ clip('sounds', 'ko-bul') }}</td></tr>
+  <tr><td>C</td><td>{{ clip('sounds', 'ko-pul') }}</td></tr>
+</table>
+<details class="answer"><summary>Answer</summary>
+  A 뿔 <i>p͈ul</i> &ldquo;horn&rdquo; (tense);
+  B 불 <i>pul</i> &ldquo;fire&rdquo; (lax);
+  C 풀 <i>pʰul</i> &ldquo;grass&rdquo; (aspirated).
+</details>
+
+<p>A one-minute explanation: {{ yt('2EeQ_5FhX-c', 'Korean ㅂ ㅍ ㅃ', '', '0:59') }}.
+
+<h4>Japanese: pitch accent</h4>
+
+<p>One speaker, all five words from the lecture table.  Rain or candy?
+  Chopsticks, bridge or edge?  Listen for where the pitch falls.
+
+<table class="clips">
+  <tr><td>A</td><td>{{ clip('sounds', 'ja-ame-candy') }}</td><td>&nbsp;</td>
+      <td>C</td><td>{{ clip('sounds', 'ja-hashi-bridge') }}</td></tr>
+  <tr><td>B</td><td>{{ clip('sounds', 'ja-ame-rain') }}</td><td>&nbsp;</td>
+      <td>D</td><td>{{ clip('sounds', 'ja-hashi-chopsticks') }}</td></tr>
+  <tr><td></td><td></td><td></td>
+      <td>E</td><td>{{ clip('sounds', 'ja-hashi-edge') }}</td></tr>
+</table>
+<details class="answer"><summary>Answer</summary>
+  A 飴 <i>ame</i> LH &ldquo;candy&rdquo;; B 雨 <i>a'me</i> HL &ldquo;rain&rdquo;;
+  C 橋 <i>hashi'</i> LH &ldquo;bridge&rdquo;; D 箸 <i>ha'shi</i> HL &ldquo;chopsticks&rdquo;;
+  E 端 <i>hashi</i> LH &ldquo;edge&rdquo;.  Bridge and edge only differ on a following particle,
+  so on their own they sound alike.
+</details>
+
+<ul>
+  <li>{{ yt('hwqlm7qfN_I', 'hashi, hashi, hashi', '', '4:10') }}, exactly the chopsticks, bridge, edge triple.
+  <li>{{ yt('O6AoilGEers', 'Japanese pitch accent in 10 minutes', 'Dogen', '') }}.
+</ul>
+
+<h3 id="guest">Guest lectures</h3>
 
 <p>In 2025 we had a guest lecture by Davide Francolino (University for Foreigners of Siena).
-  
+
 <p> <strong>Slides</strong>: <a href="{{ url_for('static', filename='pdf/Francolino_Bond.pdf')}}">Tone and Intonation in Asian Languages</a>,  Davide Francolino (2025)
 
-
-  
 <p>In 2024 we had a guest Lecture by Lian Hee Wee (Hong Kong Baptist University)
 
 <p>Drawing largely on his own research as published in Phonological Tone (CUP 2019) and Complexity in the Phonology of Tone (CUP 2023, with Mingxing Li), this introductory lecture offers a glimpse of the kinds of tonal patterns found in Asian languages. Yip (2002:1) estimates that about two-thirds of the world’s languages are tonal. Among the Asian languages, most tonal languages are found in East Asia (i.e. mainly modern China) and mainland Southeast Asia (Burma, Vietnam, Thai, Laos), going almost as far as India. As will be seen in these languages, tones can be rather complex in their structures, involving multiple pitch heights that combine to produce contours. These tones may undergo alternation known as tone sandhi, often determined in part by the morphosyntactic contexts. As we look at some
@@ -19,9 +199,8 @@ that in turn explain how tones evolved in human languages.
 
 <p> <strong>Slides</strong>: <a href="{{ url_for('static', filename='pdf/tone-Lian-Hee.pdf')}}">Tone in Asian Languages</a>,  Lian-Hee Wee (2024)
 
-  
 <h3>References</h3>
-  
+
 <ul>
   <li> Lian-Hee Wee (2019)
     <i>Phonological Tone</i> Cambridge University Press
@@ -30,5 +209,14 @@ that in turn explain how tones evolved in human languages.
   <li> Moira Yip (2002)
     <i>Tone</i> Cambridge University Press.
   </ul>
+
+<h3 id="credits">Audio credits</h3>
+
+<p>All clips are from <a href="https://commons.wikimedia.org/">Wikimedia
+  Commons</a>, many via <a href="https://lingualibre.org/">Lingua Libre</a>,
+  and are used under the licences below.  Click a word to go to the
+  original file.
+
+{% include 'weeks/_sounds_credits.html' %}
 
 {% endblock %}

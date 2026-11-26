@@ -14,6 +14,7 @@ decks=(
     features
     languages
     metaphor
+    sounds
     verbal-arts
     words
     writing

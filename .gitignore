@@ -195,6 +195,8 @@ dmypy.json
 ### student grades -- must not be published
 grades
 grades/*
+### assessment notes live in ~/git/Assessment/LAL/<year>, symlinked here
+2026
 
 ### temporary review notes -- not part of the course
 reviews/
